@@ -29,6 +29,11 @@ const GR = (() => {
       'got.multi': 'Multi-ball!', 'got.bomb': 'Bomb armed!', 'got.spawn': 'Bricks appeared!',
       'got.wide': 'Wide paddle!', 'got.slow': 'Slow ball!', 'got.pierce': 'Piercing ball!', 'got.life': '+1 life',
       'fx.wide': 'Wide', 'fx.slow': 'Slow', 'fx.pierce': 'Pierce',
+      snake: 'Hardcore Snake', snakeTitle: 'Hardcore Snake - Game Room',
+      map: 'Map', food: 'Food', bestShort: 'Best', shield: 'Shield', up: 'Up', down: 'Down',
+      snakeGoal: 'Eat 5 food to reach the next stage.\nRed snakes hunt you in the fog.\nThe star makes you invincible for 7 seconds.',
+      snakeKeys: 'Arrows or WASD Move\nSpace Pause',
+      stageUp: 'STAGE {0} - Map expanded!',
     },
     ko: {
       room: '게임방', blocks: '블록 쌓기', bricks: '벽돌깨기',
@@ -49,6 +54,11 @@ const GR = (() => {
       'got.multi': '멀티볼!', 'got.bomb': '폭탄 장전!', 'got.spawn': '벽돌이 생겼다!',
       'got.wide': '패들 확대!', 'got.slow': '느린 공!', 'got.pierce': '관통 공!', 'got.life': '목숨 +1',
       'fx.wide': '확대', 'fx.slow': '느림', 'fx.pierce': '관통',
+      snake: '하드코어 스네이크', snakeTitle: '하드코어 스네이크 - 게임방',
+      map: '맵', food: '먹이', bestShort: '최고', shield: '무적', up: '위', down: '아래',
+      snakeGoal: '먹이 5개를 먹으면 다음 단계로 갑니다.\n안개 속에서 붉은 뱀이 쫓아옵니다.\n별을 먹으면 7초 동안 무적입니다.',
+      snakeKeys: '방향키 또는 WASD 이동\n스페이스 일시정지',
+      stageUp: 'STAGE {0} - 맵 확장!',
     },
   };
   const lang = store.get('lang', 'en') === 'ko' ? 'ko' : 'en';
@@ -70,6 +80,7 @@ const GR = (() => {
     left: 'M15 5l-8 7 8 7z',
     right: 'M9 5l8 7-8 7z',
     down: 'M5 9l7 8 7-8z',
+    up: 'M5 15l7-8 7 8z',
   };
   document.querySelectorAll('[data-icon]').forEach(el => {
     el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[el.dataset.icon]}"/></svg>`;

@@ -59,11 +59,34 @@
     <div class="plate"><span data-i18n="reached">Stage reached</span> <b id="reachBricks">1</b> / 100</div>
     <span class="gbtn" data-i18n="play">Play</span>
   </a>
+  <a class="panel card" href="snake/index.html">
+    <h2 class="tab" data-i18n="snake">Hardcore Snake</h2>
+    <div class="tilebox art">
+      <svg viewBox="0 0 160 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="fog" cx="50%" cy="55%" r="55%">
+            <stop offset="55%" stop-color="#0a0f1c" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#0a0f1c"/>
+          </radialGradient>
+        </defs>
+        <rect x="4" y="2" width="152" height="96" rx="12" fill="#16213d"/>
+        <path d="M112 30h14v14h14" fill="none" stroke="#c2185b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M44 70h28V52h22" fill="none" stroke="#4fe394" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="96" cy="52" r="6.5" fill="#c9ffe0"/>
+        <circle cx="36" cy="34" r="5" fill="#7dff8a"/>
+        <path d="M66 18l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#ffd65a"/>
+        <rect x="4" y="2" width="152" height="96" rx="12" fill="url(#fog)"/>
+      </svg>
+    </div>
+    <div class="plate"><span data-i18n="best">Best score</span> <b id="bestSnake">0</b></div>
+    <span class="gbtn" data-i18n="play">Play</span>
+  </a>
 </main>
 <script src="js/common.js"></script>
 <script>
   document.getElementById('bestBlocks').textContent = GR.store.get('blocks.best', 0);
   document.getElementById('reachBricks').textContent = GR.store.get('bricks.unlocked', 1);
+  document.getElementById('bestSnake').textContent = GR.store.get('snake.best', 0);
 </script>
 </body>
 </html>

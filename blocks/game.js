@@ -204,7 +204,7 @@
     if (KEYS[e.key]) {
       e.preventDefault();
       if (!e.repeat) press(KEYS[e.key]);
-    } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+    } else if (e.code === 'KeyP' || e.key === 'Escape') {   // e.code: 한글 입력 상태에서도 동작
       setPaused(state === 'playing');
     }
   });

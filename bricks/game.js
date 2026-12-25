@@ -376,7 +376,7 @@
   addEventListener('keydown', e => {
     if (KEYS[e.key]) { e.preventDefault(); held[KEYS[e.key]] = true; }
     else if (e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); launch(); }
-    else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') setPaused(state !== 'paused');
+    else if (e.code === 'KeyP' || e.key === 'Escape') setPaused(state !== 'paused');   // e.code: 한글 입력 상태에서도 동작
   });
   addEventListener('keyup', e => { if (KEYS[e.key]) held[KEYS[e.key]] = false; });
   document.querySelectorAll('.key').forEach(el => {
