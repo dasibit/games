@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title data-i18n="blocksTitle">Block Stack - Game Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body class="game">
+<header class="bar">
+  <a class="rbtn sm" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+  <h1 class="tab" data-i18n="blocks">Block Stack</h1>
+  <button class="rbtn sm red" id="btnPause" data-icon="pause" data-i18n-label="pause" aria-label="Pause"></button>
+</header>
+<div class="hud">
+  <div class="tile"><span data-i18n="score">Score</span><b id="score">0</b></div>
+  <div class="tile"><span data-i18n="level">Level</span><b id="level">1</b></div>
+  <div class="tile"><span data-i18n="lines">Lines</span><b id="lines">0</b></div>
+  <div class="tile"><span data-i18n="next">Next</span><canvas id="next"></canvas></div>
+</div>
+<main class="stage"><canvas id="board"></canvas></main>
+<div class="pad">
+  <button class="key" data-key="left" data-icon="left" data-i18n-label="left" aria-label="Left"></button>
+  <button class="key" data-key="down" data-icon="down" data-i18n-label="drop" aria-label="Drop faster"></button>
+  <button class="key" data-key="right" data-icon="right" data-i18n-label="right" aria-label="Right"></button>
+  <button class="key green" data-key="up" data-icon="restart" data-i18n-label="rotate" aria-label="Rotate"></button>
+</div>
+
+<div class="overlay show" id="popStart">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="blocks">Block Stack</h2>
+    <div class="tilebox">
+      <p class="keys-pc" data-i18n="blocksKeys">← → Move
+↓ Drop faster
+↑ Rotate</p>
+      <p class="keys-touch" data-i18n="padHint">Use the pad below to play</p>
+    </div>
+    <div class="pop-btns">
+      <button class="rbtn red" id="btnStart" data-icon="play" data-i18n-label="start" aria-label="Start"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popPause">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="paused">Paused</h2>
+    <div class="tilebox"><p data-i18n="pausedBody">Game paused</p></div>
+    <div class="pop-btns">
+      <a class="rbtn" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+      <button class="rbtn red" id="btnResume" data-icon="play" data-i18n-label="resume" aria-label="Resume"></button>
+      <button class="rbtn" data-restart data-icon="restart" data-i18n-label="restart" aria-label="Restart"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popOver">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="gameOver">Game Over</h2>
+    <div class="plate"><span data-i18n="score">Score</span> <b id="overScore">0</b><br><span data-i18n="best">Best score</span> <b id="overBest">0</b></div>
+    <div class="pop-btns">
+      <a class="rbtn" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+      <button class="rbtn red" data-restart data-icon="restart" data-i18n-label="restart" aria-label="Restart"></button>
+    </div>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

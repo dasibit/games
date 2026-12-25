@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="room">Game Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body class="lobby">
+<h1 class="title" data-i18n="room">Game Room</h1>
+<div class="lang">
+  <button data-lang="en">English</button>
+  <button data-lang="ko">한국어</button>
+</div>
+<main class="cards">
+  <a class="panel card" href="blocks/index.html">
+    <h2 class="tab" data-i18n="blocks">Block Stack</h2>
+    <div class="tilebox art">
+      <svg viewBox="0 0 160 100" aria-hidden="true">
+        <g stroke="#fff" stroke-width="2">
+          <rect x="68" y="6" width="22" height="22" rx="6" fill="#b79cf2"/>
+          <rect x="46" y="28" width="22" height="22" rx="6" fill="#b79cf2"/>
+          <rect x="68" y="28" width="22" height="22" rx="6" fill="#b79cf2"/>
+          <rect x="90" y="28" width="22" height="22" rx="6" fill="#b79cf2"/>
+          <rect x="24" y="72" width="22" height="22" rx="6" fill="#ff8fa3"/>
+          <rect x="46" y="72" width="22" height="22" rx="6" fill="#ff8fa3"/>
+          <rect x="68" y="72" width="22" height="22" rx="6" fill="#ffd65a"/>
+          <rect x="90" y="72" width="22" height="22" rx="6" fill="#7fd67a"/>
+          <rect x="112" y="72" width="22" height="22" rx="6" fill="#7fd67a"/>
+          <rect x="112" y="50" width="22" height="22" rx="6" fill="#7fd67a"/>
+        </g>
+      </svg>
+    </div>
+    <div class="plate"><span data-i18n="best">Best score</span> <b id="bestBlocks">0</b></div>
+    <span class="gbtn" data-i18n="play">Play</span>
+  </a>
+  <a class="panel card" href="bricks/index.html">
+    <h2 class="tab" data-i18n="bricks">Brick Breaker</h2>
+    <div class="tilebox art">
+      <svg viewBox="0 0 160 100" aria-hidden="true">
+        <g stroke="#fff" stroke-width="2">
+          <rect x="14" y="8" width="30" height="13" rx="4" fill="#ff8fa3"/>
+          <rect x="48" y="8" width="30" height="13" rx="4" fill="#ff8fa3"/>
+          <rect x="82" y="8" width="30" height="13" rx="4" fill="#ff8fa3"/>
+          <rect x="116" y="8" width="30" height="13" rx="4" fill="#ff8fa3"/>
+          <rect x="14" y="25" width="30" height="13" rx="4" fill="#ffd65a"/>
+          <rect x="48" y="25" width="30" height="13" rx="4" fill="#ffd65a"/>
+          <rect x="116" y="25" width="30" height="13" rx="4" fill="#ffd65a"/>
+          <rect x="14" y="42" width="30" height="13" rx="4" fill="#7fd67a"/>
+          <rect x="116" y="42" width="30" height="13" rx="4" fill="#7fd67a"/>
+          <circle cx="88" cy="58" r="7" fill="#fff" stroke="#8d9dea"/>
+          <rect x="52" y="84" width="56" height="11" rx="5.5" fill="#8d9dea"/>
+        </g>
+      </svg>
+    </div>
+    <div class="plate"><span data-i18n="reached">Stage reached</span> <b id="reachBricks">1</b> / 100</div>
+    <span class="gbtn" data-i18n="play">Play</span>
+  </a>
+</main>
+<script src="js/common.js"></script>
+<script>
+  document.getElementById('bestBlocks').textContent = GR.store.get('blocks.best', 0);
+  document.getElementById('reachBricks').textContent = GR.store.get('bricks.unlocked', 1);
+</script>
+</body>
+</html>
