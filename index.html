@@ -219,16 +219,23 @@
     <h2 class="tab" data-i18n="skip">Stone Skip</h2>
     <div class="tilebox art">
       <svg viewBox="0 0 160 100" aria-hidden="true">
-        <rect x="4" y="2" width="152" height="96" rx="12" fill="#a8dcff"/>
-        <path d="M4 66h152v20a12 12 0 0 1-12 12H16a12 12 0 0 1-12-12z" fill="#2370c4"/>
-        <path d="M108 66a24 14 0 0 1 48 0z" fill="#f2d28a"/>
-        <rect x="134" y="28" width="4" height="30" fill="#8a5a32"/><path d="M136 28q-16-8-22 6q14-8 22-6q4-16 18-10q-12 2-18 10q14-2 16 12q-8-12-16-12z" fill="#2f9e5a"/>
-        <path d="M16 46q14-32 28 20M44 66q12-28 26 0M70 66q9-20 20 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/>
-        <ellipse cx="96" cy="54" rx="10" ry="6" fill="#59607a"/>
-        <ellipse cx="44" cy="67" rx="10" ry="3" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="70" cy="67" rx="8" ry="2.5" fill="none" stroke="#fff" stroke-width="2"/>
+        <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4691"/><stop offset="1" stop-color="#ffb57d"/></linearGradient><clipPath id="skc"><rect x="4" y="2" width="152" height="96" rx="12"/></clipPath></defs>
+        <g clip-path="url(#skc)">
+          <rect x="4" y="2" width="152" height="96" fill="url(#sk)"/>
+          <circle cx="104" cy="42" r="24" fill="#ffe59a" opacity=".25"/><circle cx="104" cy="42" r="16" fill="#ffe59a"/>
+          <rect x="18" y="14" width="34" height="7" rx="3.5" fill="#fff" opacity=".6"/><rect x="26" y="9" width="18" height="9" rx="4.5" fill="#fff" opacity=".6"/>
+          <path d="M0 64q20-26 44-4q20-14 40 6z" fill="#a65a82"/>
+          <path d="M0 62q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0v40H0z" fill="#f0949a"/>
+          <path d="M118 68q20-16 42-2v10h-42z" fill="#f3d79b"/><path d="M140 62q0-14 5-24" stroke="#9a6a42" stroke-width="3.5" fill="none"/><path d="M145 38q-14-8-20 4q10-5 20-1q2-12 14-8q-9 2-13 8q12-3 14 9q-6-8-15-9z" fill="#37a970"/>
+          <path d="M0 70q10 4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0v32H0z" fill="#94609f"/>
+          <path d="M8 58q14-34 32 10M40 68q16-38 38-16" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
+          <ellipse cx="40" cy="71" rx="13" ry="4" fill="none" stroke="#fff" stroke-width="2"/>
+          <ellipse cx="80" cy="50" rx="11" ry="8" fill="#5d6784"/><ellipse cx="79" cy="48.500" rx="9.500" ry="6" fill="#8590ae"/><circle cx="82" cy="49" r="1.500" fill="#1d2540"/><circle cx="87" cy="49" r="1.500" fill="#1d2540"/>
+          <path d="M0 86q10 5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0v20H0z" fill="#6a4a92"/>
+        </g>
       </svg>
     </div>
-    <div class="plate"><span data-i18n="reached">Stage reached</span> <b id="reachSkip">1</b> / 50</div>
+    <div class="plate"><span data-i18n="bestShort">Best</span> <b><span id="bestSkip">0</span>m</b></div>
     <span class="gbtn" data-i18n="play">Play</span>
   </a>
 </main>
@@ -241,7 +248,7 @@
   document.getElementById('bestBubble').textContent = GR.store.get('bubble.best', 0);
   document.getElementById('bestMerge').textContent = GR.store.get('merge.best', 0);
   document.getElementById('bestRun').textContent = GR.store.get('run.best', 0);
-  document.getElementById('reachSkip').textContent = GR.store.get('skip.unlocked', 1);
+  document.getElementById('bestSkip').textContent = GR.store.get('skip.best', 0);
   document.getElementById('reachSudoku').textContent = Math.max(...[4, 6, 9].map(n => GR.store.get('sudoku.unlocked.' + n, 1)));
   document.getElementById('bestLand').textContent = GR.store.get('land.best', 0);
   document.getElementById('bestSpace').textContent = GR.store.get('space.best', 0);

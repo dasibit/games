@@ -300,7 +300,20 @@ label.gbtn { cursor: pointer; }
 .run .stage canvas { background: #141a3a; border-color: #4f6bff; }
 
 /* 물수제비: 판 주변 어디를 눌러도 던지기·튕기기 */
-.game.skip { max-width: 720px; }
+.game.skip { max-width: 960px; }
 .skip .stage { touch-action: none; }
-.skip .stage canvas { background: #5fa8ee; border-color: #4f6bff; }
-.skip .levels { max-height: 30vh; }
+.skip .stage canvas { background: #4aa8e0; }
+.guide h3 { font-weight: 400; font-size: 15px; line-height: 1.2; }
+.guide.help h3 { color: #2e9f5a; }
+.guide.harm h3 { color: #d8505c; }
+.guide > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; }
+.guide figure { width: 60px; font-size: 13px; line-height: 1.15; }
+.guide canvas { display: block; width: 44px; height: 40px; margin: 0 auto; }
+.record { display: grid; line-height: 1.3; }
+.record span { font-size: 16px; }
+.record b { font-size: 44px; line-height: 1.1; }
+.record #overNew { color: #e0364a; font-size: 20px; }
+.record #overNew[hidden] { display: none; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 10px 16px; }
+.stats p { display: flex; justify-content: space-between; font-size: 16px; }
+.stats b { font-weight: 400; color: #2f6390; }
