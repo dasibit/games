@@ -277,3 +277,19 @@ label.gbtn { cursor: pointer; }
 .bpad .grp { display: flex; gap: 10px; }
 .bpad .key { width: 80px; height: 72px; font-size: 17px; }
 #popClear .gbtn { align-self: center; }
+
+/* 숫자 합치기: 판 주변 어디서든 밀 수 있게 브라우저의 스크롤 동작을 끈다 */
+.merge .stage { touch-action: none; }
+
+/* 스도쿠: 크기 선택, 단계 목록, 숫자 패드 */
+.sizes { display: flex; justify-content: center; gap: 8px; }
+.sudoku .levels { max-height: 30vh; }
+.sudoku .stage canvas { background: #fffaf0; }
+.numpad { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 8px; padding: 4px 14px calc(12px + env(safe-area-inset-bottom)); }
+@media (max-width: 480px) { .numpad.wrap { grid-template-columns: repeat(5, 1fr); } }
+.numpad button {
+  height: 50px; font-size: 24px; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+  background: linear-gradient(#9aa9f0, #6f80d8); border: 3px solid #fff; border-radius: 16px;
+  box-shadow: 0 4px 0 #5060b5;
+}
+.numpad button:active { transform: translateY(3px); box-shadow: 0 1px 0 #5060b5; }

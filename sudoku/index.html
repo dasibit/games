@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title data-i18n="sudokuTitle">Sudoku - Game Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body class="game sudoku">
+<header class="bar">
+  <a class="rbtn sm" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+  <h1 class="tab" data-i18n="sudoku">Sudoku</h1>
+  <button class="rbtn sm red" id="btnPause" data-icon="pause" data-i18n-label="pause" aria-label="Pause"></button>
+</header>
+<div class="hud dense">
+  <div class="tile"><span data-i18n="stage">Stage</span><b id="stage">1</b></div>
+  <div class="tile"><span data-i18n="boardSize">Size</span><b id="size">9x9</b></div>
+  <div class="tile"><span data-i18n="elapsed">Time</span><b id="time">00:00</b></div>
+  <div class="tile"><span data-i18n="empty">Empty</span><b id="empty">0</b></div>
+</div>
+<main class="stage"><canvas id="field"></canvas></main>
+<div class="numpad" id="numpad"></div>
+
+<div class="overlay show" id="popSelect">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="selectStage">Select Stage</h2>
+    <div class="sizes" id="sizes">
+      <button class="gbtn sm" data-size="4">4x4</button>
+      <button class="gbtn sm" data-size="6">6x6</button>
+      <button class="gbtn sm" data-size="9">9x9</button>
+    </div>
+    <div class="tilebox"><p id="goal"></p></div>
+    <div class="tilebox levels" id="levels"></div>
+    <div class="pop-btns">
+      <a class="rbtn" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popPause">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="paused">Paused</h2>
+    <div class="tilebox">
+      <p class="keys-pc" data-i18n="sudokuKeys">Click a cell, then pick a number
+Arrows Move, number keys Enter
+Backspace Erase, Space Pause</p>
+      <p class="keys-touch" data-i18n="sudokuTouch">Tap a cell, then tap a number</p>
+    </div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" id="btnResume" data-icon="play" data-i18n-label="resume" aria-label="Resume"></button>
+      <button class="rbtn" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popClear">
+  <div class="panel pop">
+    <h2 class="tab" id="clearTitle"></h2>
+    <div class="plate"><span data-i18n="time">Time</span> <b id="clearTime">00:00</b></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" id="btnNext" data-icon="play" data-i18n-label="nextStage" aria-label="Next stage"></button>
+      <button class="rbtn" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

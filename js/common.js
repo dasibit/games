@@ -65,6 +65,13 @@ const GR = (() => {
       bubbleKeys: 'Arrows or A/D Move, Up / W / X Jump\nSpace or Z Blow a bubble\nHold jump while landing on a bubble to bounce\nP Pause, M Mute',
       bubbleTouch: 'Use the pad below to play\nHold Jump while landing on a bubble to bounce',
       jumpBtn: 'Jump', bubbleBtn: 'Bubble', bubbleClear: 'ALL STAGE CLEAR!', loop2: 'Loop 2', finalScore: 'Final score',
+      merge: 'Number Merge', mergeTitle: 'Number Merge - Game Room', topTile: 'Top tile',
+      mergeGoal: 'Slide every tile at once.\nTwo tiles with the same number merge into one.\nThe game ends when nothing can move.',
+      mergeKeys: 'Arrows or WASD Slide\nSpace Pause', mergeTouch: 'Swipe on the board to slide',
+      sudoku: 'Sudoku', sudokuTitle: 'Sudoku - Game Room', boardSize: 'Size', elapsed: 'Time', empty: 'Empty', erase: 'Erase',
+      sudokuGoal: 'Fill every row, column and box\nwith 1 to {0}, once each.',
+      sudokuKeys: 'Click a cell, then pick a number\nArrows Move, number keys Enter\nBackspace Erase, Space Pause',
+      sudokuTouch: 'Tap a cell, then tap a number',
     },
     ko: {
       room: '게임방', blocks: '블록 쌓기', bricks: '벽돌깨기',
@@ -121,6 +128,13 @@ const GR = (() => {
       bubbleKeys: '방향키 또는 A/D 이동, 위·W·X 점프\n스페이스·Z 방울 쏘기\n점프를 누른 채 방울을 밟으면 튀어 오릅니다\nP 일시정지, M 음소거',
       bubbleTouch: '아래 패드로 조작하세요\n점프를 누른 채 방울을 밟으면 튀어 오릅니다',
       jumpBtn: '점프', bubbleBtn: '방울', bubbleClear: '올 스테이지 클리어!', loop2: '2회차 도전', finalScore: '최종 점수',
+      merge: '숫자 합치기', mergeTitle: '숫자 합치기 - 게임방', topTile: '최고 타일',
+      mergeGoal: '모든 타일을 한 방향으로 밉니다.\n같은 숫자 두 개가 만나면 하나로 합쳐집니다.\n더 움직일 수 없으면 끝납니다.',
+      mergeKeys: '방향키 또는 WASD 밀기\n스페이스 일시정지', mergeTouch: '판 위를 손가락으로 밀어 주세요',
+      sudoku: '스도쿠', sudokuTitle: '스도쿠 - 게임방', boardSize: '크기', elapsed: '시간', empty: '빈칸', erase: '지우기',
+      sudokuGoal: '가로줄, 세로줄, 굵은 선 상자마다\n1부터 {0}까지를 한 번씩 채우세요.',
+      sudokuKeys: '칸을 누른 뒤 숫자를 고르세요\n방향키 이동, 숫자키 입력\n백스페이스 지우기, 스페이스 일시정지',
+      sudokuTouch: '칸을 누른 뒤 아래 숫자를 누르세요',
     },
   };
   const lang = store.get('lang', 'en') === 'ko' ? 'ko' : 'en';
