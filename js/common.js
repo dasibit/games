@@ -75,6 +75,11 @@ const GR = (() => {
       run: 'Endless Dash', runTitle: 'Endless Dash - Game Room', stars: 'Stars',
       runGoal: 'Jump over rocks, crates and holes.\nDo not jump into the birds.\nEach star is worth 10 points.',
       runKeys: 'Space, ↑ or click Jump\nP Pause', runTouch: 'Tap the screen or the button to jump',
+      skip: 'Stone Skip', skipTitle: 'Stone Skip - Game Room', remain: 'To go', hops: 'Skips', perfects: 'Perfect',
+      actBtn: 'Throw / Skip', splash: 'Splash!', power: 'Power', wind: 'Headwind',
+      skipGoal: 'Skip the stone to an island.\nTap as it hits the water.',
+      skipKeys: 'Hold Space, let go to throw\nP Pause', skipTouch: 'Hold, then let go to throw',
+      'fail.early': 'Tapped too early', 'fail.late': 'No tap on the water', 'fail.slow': 'The stone lost its speed',
     },
     ko: {
       room: '게임방', blocks: '블록 쌓기', bricks: '벽돌깨기',
@@ -141,6 +146,11 @@ const GR = (() => {
       run: '끝없는 달리기', runTitle: '끝없는 달리기 - 게임방', stars: '별',
       runGoal: '바위, 상자, 구멍은 뛰어넘으세요.\n새는 뛰지 말고 밑으로 지나가세요.\n별 하나는 10점입니다.',
       runKeys: '스페이스·↑ 또는 마우스 클릭으로 점프\nP 일시정지', runTouch: '화면이나 버튼을 눌러 점프하세요',
+      skip: '물수제비', skipTitle: '물수제비 - 게임방', remain: '남은 거리', hops: '튕김', perfects: '완벽',
+      actBtn: '던지기 / 튕기기', splash: '풍덩!', power: '힘', wind: '맞바람',
+      skipGoal: '돌을 튕겨 다음 섬까지 건너가세요.\n물에 닿는 순간 한 번 터치합니다.',
+      skipKeys: '스페이스나 마우스를 누르다 떼면 던지기\nP 일시정지', skipTouch: '누르고 있다가 떼면 던집니다',
+      'fail.early': '너무 빨리 눌렀어요', 'fail.late': '물에 닿을 때 누르지 못했어요', 'fail.slow': '돌의 힘이 빠졌어요',
     },
   };
   const lang = store.get('lang', 'en') === 'ko' ? 'ko' : 'en';

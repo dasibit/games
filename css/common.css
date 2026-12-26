@@ -298,3 +298,9 @@ label.gbtn { cursor: pointer; }
 .game.run { max-width: 720px; }
 .run .stage { touch-action: none; }
 .run .stage canvas { background: #141a3a; border-color: #4f6bff; }
+
+/* 물수제비: 판 주변 어디를 눌러도 던지기·튕기기 */
+.game.skip { max-width: 720px; }
+.skip .stage { touch-action: none; }
+.skip .stage canvas { background: #5fa8ee; border-color: #4f6bff; }
+.skip .levels { max-height: 30vh; }

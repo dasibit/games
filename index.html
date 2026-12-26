@@ -215,6 +215,22 @@
     <div class="plate"><span data-i18n="best">Best score</span> <b id="bestRun">0</b></div>
     <span class="gbtn" data-i18n="play">Play</span>
   </a>
+  <a class="panel card" href="skip/index.html">
+    <h2 class="tab" data-i18n="skip">Stone Skip</h2>
+    <div class="tilebox art">
+      <svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect x="4" y="2" width="152" height="96" rx="12" fill="#a8dcff"/>
+        <path d="M4 66h152v20a12 12 0 0 1-12 12H16a12 12 0 0 1-12-12z" fill="#2370c4"/>
+        <path d="M108 66a24 14 0 0 1 48 0z" fill="#f2d28a"/>
+        <rect x="134" y="28" width="4" height="30" fill="#8a5a32"/><path d="M136 28q-16-8-22 6q14-8 22-6q4-16 18-10q-12 2-18 10q14-2 16 12q-8-12-16-12z" fill="#2f9e5a"/>
+        <path d="M16 46q14-32 28 20M44 66q12-28 26 0M70 66q9-20 20 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/>
+        <ellipse cx="96" cy="54" rx="10" ry="6" fill="#59607a"/>
+        <ellipse cx="44" cy="67" rx="10" ry="3" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="70" cy="67" rx="8" ry="2.5" fill="none" stroke="#fff" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="plate"><span data-i18n="reached">Stage reached</span> <b id="reachSkip">1</b> / 50</div>
+    <span class="gbtn" data-i18n="play">Play</span>
+  </a>
 </main>
 <script src="js/common.js"></script>
 <script>
@@ -225,6 +241,7 @@
   document.getElementById('bestBubble').textContent = GR.store.get('bubble.best', 0);
   document.getElementById('bestMerge').textContent = GR.store.get('merge.best', 0);
   document.getElementById('bestRun').textContent = GR.store.get('run.best', 0);
+  document.getElementById('reachSkip').textContent = GR.store.get('skip.unlocked', 1);
   document.getElementById('reachSudoku').textContent = Math.max(...[4, 6, 9].map(n => GR.store.get('sudoku.unlocked.' + n, 1)));
   document.getElementById('bestLand').textContent = GR.store.get('land.best', 0);
   document.getElementById('bestSpace').textContent = GR.store.get('space.best', 0);

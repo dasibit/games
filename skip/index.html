@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title data-i18n="skipTitle">Stone Skip - Game Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body class="game skip">
+<header class="bar">
+  <a class="rbtn sm" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+  <h1 class="tab" data-i18n="skip">Stone Skip</h1>
+  <button class="rbtn sm red" id="btnPause" data-icon="pause" data-i18n-label="pause" aria-label="Pause"></button>
+</header>
+<div class="hud">
+  <div class="tile"><span data-i18n="stage">Stage</span><b id="stage">1</b></div>
+  <div class="tile"><span data-i18n="remain">To go</span><b id="remain">0m</b></div>
+  <div class="tile"><span data-i18n="hops">Skips</span><b id="hops">0</b></div>
+</div>
+<main class="stage"><canvas id="field"></canvas></main>
+<div class="pad">
+  <button class="key green" data-key="act" data-i18n="actBtn">Throw / Skip</button>
+</div>
+
+<div class="overlay show" id="popSelect">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="selectStage">Select Stage</h2>
+    <div class="tilebox">
+      <p data-i18n="skipGoal">Skip the stone to an island.
+Tap as it hits the water.</p>
+      <p class="keys-pc" data-i18n="skipKeys">Hold Space, let go to throw
+P Pause</p>
+      <p class="keys-touch" data-i18n="skipTouch">Hold, then let go to throw</p>
+    </div>
+    <div class="tilebox levels" id="levels"></div>
+    <div class="pop-btns">
+      <a class="rbtn" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popPause">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="paused">Paused</h2>
+    <div class="tilebox"><p data-i18n="pausedBody">Game paused</p></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" id="btnResume" data-icon="play" data-i18n-label="resume" aria-label="Resume"></button>
+      <button class="rbtn" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popClear">
+  <div class="panel pop">
+    <h2 class="tab" id="clearTitle"></h2>
+    <div class="plate"><span data-i18n="hops">Skips</span> <b id="clearHops">0</b><br><span data-i18n="perfects">Perfect</span> <b id="clearPerfect">0</b></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" id="btnNext" data-icon="play" data-i18n-label="nextStage" aria-label="Next stage"></button>
+      <button class="rbtn" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popFail">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="splash">Splash!</h2>
+    <div class="plate"><span id="failWhy"></span><br><span data-i18n="remain">To go</span> <b id="failRemain">0m</b></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
