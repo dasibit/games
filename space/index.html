@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title data-i18n="spaceTitle">Star Raid - Game Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body class="game shooter">
+<header class="bar">
+  <a class="rbtn sm" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+  <h1 class="tab" data-i18n="space">Star Raid</h1>
+  <span class="bar-btns">
+    <button class="rbtn sm" id="btnMute" data-i18n-label="sound" aria-label="Sound">🔊</button>
+    <button class="rbtn sm red" id="btnPause" data-icon="pause" data-i18n-label="pause" aria-label="Pause"></button>
+  </span>
+</header>
+<main class="stage"><canvas id="field"></canvas></main>
+<div class="pad spad">
+  <div class="stick" id="stick"><i></i></div>
+  <div class="acts">
+    <button class="key" data-act="power" data-i18n="powerBtn">Power</button>
+    <button class="key" data-act="color" data-i18n="colorBtn">Color</button>
+    <button class="key" data-act="pod" data-i18n="podBtn">Pod</button>
+    <button class="key green" data-act="fire" data-i18n="fireBtn">Fire</button>
+  </div>
+</div>
+
+<div class="overlay show" id="popMenu">
+  <div class="panel pop menu">
+    <h2 class="tab" data-i18n="space">Star Raid</h2>
+    <div class="songs two">
+      <button class="song on" data-mode="arcade"><b data-i18n="arcade">Arcade</b><em id="bestArcade">0</em><span data-i18n="arcadeSub">Space, cave, then a boss</span></button>
+      <button class="song" data-mode="rush"><b data-i18n="rush">Boss Rush</b><em id="bestRush">--:--.---</em><span data-i18n="rushSub">Three bosses against the clock</span></button>
+    </div>
+    <div class="tilebox"><p data-i18n="spaceGoal">Match the pod color to the boss weak point.
+RED pierces, BLUE bounces off walls, YELLOW crawls along them.</p></div>
+    <div class="tilebox">
+      <p class="keys-pc" data-i18n="spaceKeys">Arrows or WASD Move   Z or Space Fire (hold to charge)
+X or Shift Power-up   C Launch or recall pod
+1 2 3 or V Pod color   P Pause, M Mute</p>
+      <p class="keys-touch" data-i18n="padHint">Use the pad below to play</p>
+    </div>
+    <div class="pop-btns">
+      <button class="rbtn red" id="btnStart" data-icon="play" data-i18n-label="start" aria-label="Start"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popPause">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="paused">Paused</h2>
+    <div class="tilebox"><p data-i18n="pausedBody">Game paused</p></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-menu data-icon="list" data-i18n-label="modeSelect" aria-label="Mode select"></button>
+      <button class="rbtn red" id="btnResume" data-icon="play" data-i18n-label="resume" aria-label="Resume"></button>
+      <button class="rbtn" data-restart data-icon="restart" data-i18n-label="restart" aria-label="Restart"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popOver">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="gameOver">Game Over</h2>
+    <div class="plate"><span data-i18n="score">Score</span> <b id="overScore">0</b><br><span id="overBestLabel">Best score</span> <b id="overBest">0</b></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-menu data-icon="list" data-i18n-label="modeSelect" aria-label="Mode select"></button>
+      <button class="rbtn red" data-restart data-icon="restart" data-i18n-label="restart" aria-label="Restart"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popClear">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="rushClear">BOSS RUSH CLEAR!</h2>
+    <div class="plate"><span data-i18n="time">Time</span> <b id="clearTime">00:00.000</b><br><b id="clearNew" data-i18n="newRecord" hidden>New record!</b></div>
+    <div class="tilebox res">
+      <span data-i18n="score">Score</span><b id="clearScore">0</b>
+      <span data-i18n="noMiss">No-miss bonus</span><b id="clearBonus">+0</b>
+      <span data-i18n="bestTime">Best time</span><b id="clearBest">00:00.000</b>
+    </div>
+    <div class="pop-btns">
+      <button class="rbtn" data-menu data-icon="list" data-i18n-label="modeSelect" aria-label="Mode select"></button>
+      <button class="rbtn red" data-restart data-icon="restart" data-i18n-label="restart" aria-label="Restart"></button>
+    </div>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

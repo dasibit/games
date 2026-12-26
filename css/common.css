@@ -139,6 +139,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .pad.cross [data-key="left"] { grid-area: 2 / 1; }
 .pad.cross [data-key="down"] { grid-area: 2 / 2; }
 .pad.cross [data-key="right"] { grid-area: 2 / 3; }
+.pad.cross [data-key="smoke"] { grid-area: 1 / 3; font-size: 18px; }
+
 .keys-touch { display: none; }
 .touch .keys-touch { display: block; }
 .touch .keys-pc { display: none; }
@@ -157,3 +159,121 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   box-shadow: 0 3px 0 var(--green-d);
 }
 .levels button:disabled { background: #c3d3df; box-shadow: 0 3px 0 #9fb2c2; text-shadow: none; cursor: default; }
+
+/* 야간 추격전: 왼쪽 주행 화면 + 오른쪽 정보 패널(어두운 네온) */
+.game.arcade { max-width: 800px; }
+.cab { flex: 1; min-height: 0; display: flex; }
+.cab .stage { min-width: 0; }
+.cab .stage canvas { background: #0d1222; border-color: #4f6bff; box-shadow: 0 0 18px rgba(79, 107, 255, .45); }
+.side { flex: none; width: 220px; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 8px 0; color: #9fc4ff; }
+.side canvas { display: block; width: 180px; height: 240px; margin: 0 auto; background: #04150c; border: 2px solid #2bd67b; border-radius: 8px; box-shadow: 0 0 12px rgba(43, 214, 123, .4); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0; }
+.stats .tile, .fuel { background: #0b1226; border: 2px solid #33479f; border-radius: 12px; color: #9fc4ff; }
+.stats .tile b { color: #fff; }
+.stats .mute { grid-column: 1 / -1; padding: 4px; font-size: 20px; background: #cfe0ff; }   /* 밝은 바탕: 회색 스피커 그림이 보이게 */
+#lives svg { width: 24px; height: 14px; margin: 3px 1px 0; fill: #4db8ff; }
+#lives svg.off { opacity: .2; }
+.fuel { padding: 6px 10px 8px; font-size: 13px; }
+.fuel-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.fuel-top b { font-weight: 400; color: #ff4d5e; animation: blink .6s steps(2) infinite; }
+.fuel .gauge { border-color: #33479f; }
+.fuel .gauge i { width: 100%; background: #3ddc6a; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (max-width: 720px) {
+  .cab { flex-direction: column-reverse; }
+  .side { width: auto; display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 6px 8px; padding: 0 12px; }
+  .side canvas { grid-row: 1 / 3; width: 84px; height: 112px; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stats .mute { grid-column: auto / span 2; }
+  #lives svg { width: 20px; height: 12px; margin: 3px 0 0; }
+  .fuel { display: flex; align-items: center; gap: 8px; padding: 4px 10px; }
+  .fuel-top { margin: 0; gap: 6px; }
+  .fuel .gauge { flex: 1; }
+}
+
+/* 드러머 리듬: 가로로 긴 무대, 큼직한 북 버튼, 곡 선택 메뉴 */
+.game.drum { max-width: 960px; }
+.drumpad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 640px; margin: 0 auto; padding: 6px 14px calc(12px + env(safe-area-inset-bottom)); touch-action: none; }
+.drumpad .key { height: 72px; line-height: 1.1; }
+.drumpad .key small { display: block; font-size: 13px; opacity: .85; }
+.touch .drumpad .key { height: 104px; }
+.touch .drumpad .key small { display: none; }
+.key.don { background: linear-gradient(#ff8fa6, #f4577a); box-shadow: 0 5px 0 #c93a5b, 0 9px 12px rgba(0, 0, 0, .3); }
+.key.ka { background: linear-gradient(#5fe3d4, #25b8a9); box-shadow: 0 5px 0 #17897d, 0 9px 12px rgba(0, 0, 0, .3); }
+.pop.menu { width: min(560px, 100%); gap: 8px; font-size: 16px; }
+.pop.menu .tilebox { padding: 8px 12px; line-height: 1.45; }
+#popMenu { overflow-y: auto; align-items: safe center; }       /* 낮은 화면에서는 메뉴를 스크롤 */
+.songs { display: grid; gap: 6px; }
+.song { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 6px 12px; text-align: left; line-height: 1.35; background: linear-gradient(#cdeaf6, #b2d9ee); border: 3px solid #9cc6e4; border-radius: 14px; }
+.song.on { background: linear-gradient(#ffe07a, #ffcb47); border-color: #f1b637; color: #8a5a10; }
+.song b { font-weight: 400; font-size: 18px; }
+.song em { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal; font-size: 18px; }
+.song span { font-size: 13px; }
+.opts { display: grid; gap: 4px; padding: 8px 12px; text-align: left; font-size: 15px; }
+.opts label { display: grid; grid-template-columns: 96px 1fr 52px; align-items: center; gap: 8px; }
+.opts label.check { grid-template-columns: auto 1fr; justify-content: start; }
+.opts b { font-weight: 400; text-align: right; color: #2f6390; }
+.opts input[type=range] { width: 100%; accent-color: #6979d2; }
+.opts input[type=checkbox] { width: 20px; height: 20px; accent-color: #3fbb45; }
+.gbtn.sm { align-self: center; padding: 4px 22px; font-size: 16px; }
+.res { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 14px; text-align: left; font-size: 16px; line-height: 1.5; }
+.res b { font-weight: 400; color: #2f6390; text-align: right; }
+@media (min-width: 721px) {                                    /* 넓은 화면: 곡 3개를 한 줄에 */
+  .songs { grid-template-columns: repeat(3, 1fr); }
+  .song { grid-template-columns: 1fr; text-align: center; }
+  .song em { grid-row: auto; grid-column: auto; }
+}
+
+/* 우주 슈팅: 가로로 긴 무대, 터치 스틱과 동작 버튼 */
+.game.shooter { max-width: 960px; }
+.shooter .stage canvas { background: #060814; border-color: #4f6bff; box-shadow: 0 0 18px rgba(79, 107, 255, .45); }
+.bar-btns { display: flex; gap: 8px; }
+#btnMute.rbtn { background: linear-gradient(#f2f6ff, #cfe0ff); font-size: 20px; }   /* 밝은 바탕: 회색 스피커 그림이 보이게 */
+.touch .pad.spad { display: flex; align-items: center; justify-content: space-between; padding: 6px 18px calc(14px + env(safe-area-inset-bottom)); }
+.stick { position: relative; flex: none; width: 132px; height: 132px; border-radius: 50%; background: rgba(160, 180, 255, .16); border: 3px solid var(--line, #8f9be8); touch-action: none; }
+.stick i { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: linear-gradient(#a9b6ff, #6979d2); box-shadow: 0 4px 0 #4756a8; pointer-events: none; }
+.acts { display: grid; grid-template-columns: repeat(2, 84px); gap: 10px; }
+.acts .key { height: 58px; font-size: 16px; }
+.songs.two { grid-template-columns: 1fr 1fr; }
+.songs.two .song { grid-template-columns: 1fr; text-align: center; }
+.songs.two .song em { grid-row: auto; grid-column: auto; }
+
+/* 땅따먹기: 상단 정보, 컷 모드 배지와 아이템 게이지, 사진 올리기 */
+.game.land { max-width: 720px; }
+.land .stage canvas { background: #0a0f24; border-color: #4f6bff; }
+.land-hud .tile.wide { flex: 2.4; }
+.land-row { display: flex; align-items: center; gap: 10px; min-height: 30px; padding: 4px 14px 0; font-size: 13px; color: #cfe0ff; }
+.badge { padding: 1px 10px; font-weight: 400; color: #5a3a00; background: #ffd23c; border-radius: 10px; }
+.badge.slow { color: #fff; background: #f0503c; }
+.fx { display: flex; align-items: center; gap: 4px; }
+.fxbar { width: 64px; height: 8px; background: #101a3c; border: 1px solid #5a6ab0; border-radius: 5px; overflow: hidden; }
+.fxbar i { display: block; height: 100%; width: 0; background: #9fe8ff; }
+.fxbar #fxS { background: #5ff0c0; }
+.land-row .gbtn { margin-left: auto; }
+.land-row .gbtn[hidden] { display: none; }
+.art-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.thumb { width: 96px; height: 72px; border: 2px solid #8d9dea; border-radius: 8px; }
+label.gbtn { cursor: pointer; }
+.gbtn.plain { background: linear-gradient(#cdeaf6, #b2d9ee); color: #2f6390; box-shadow: 0 4px 0 #86b4d6; text-shadow: none; }
+.pad.cross [data-key="slow"] { grid-area: 1 / 1; font-size: 15px; }
+.land #lives, .bubble #lives { color: #ee5563; }
+.land-hud .tile.crush span::after { content: ' → BOSS CRUSH'; color: #ee5563; }
+.cols { display: grid; gap: 8px; }
+@media (min-width: 721px) {                                    /* 넓은 화면: 메뉴 상자를 두 줄로 */
+  .land #popMenu .pop.menu { width: min(760px, 100%); }
+  .cols { grid-template-columns: 1fr 1fr; }
+}
+.pad.cross [data-key="fast"] { grid-area: 1 / 3; font-size: 18px; }
+
+/* 방울 대작전: 파워업 표시와 터치 패드 */
+.game.bubble { max-width: 760px; }
+.bubble .stage canvas { background: #0d1024; border-color: #4f6bff; }
+.pw { display: inline-block; width: 13px; height: 13px; margin: 0 2px; border-radius: 50%; background: #9fb4d6; opacity: .35; }
+.pw.on { opacity: 1; }
+#pw-shoe.on { background: #f0384f; border-radius: 3px 8px 3px 3px; }
+#pw-rapid.on { background: #ffc21c; }
+#pw-far.on { background: #4f8dff; }
+.touch .pad.bpad { display: flex; justify-content: space-between; padding: 6px 16px calc(14px + env(safe-area-inset-bottom)); }
+.bpad .grp { display: flex; gap: 10px; }
+.bpad .key { width: 80px; height: 72px; font-size: 17px; }
+#popClear .gbtn { align-self: center; }

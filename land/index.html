@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title data-i18n="landTitle">Land Grab - Game Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body class="game land">
+<header class="bar">
+  <a class="rbtn sm" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+  <h1 class="tab" data-i18n="land">Land Grab</h1>
+  <span class="bar-btns">
+    <button class="rbtn sm" id="btnMute" data-i18n-label="sound" aria-label="Sound">🔊</button>
+    <button class="rbtn sm red" id="btnPause" data-icon="pause" data-i18n-label="pause" aria-label="Pause"></button>
+  </span>
+</header>
+<div class="hud dense land-hud">
+  <div class="tile"><span data-i18n="stage">Stage</span><b id="stage">1</b></div>
+  <div class="tile wide"><span data-i18n="area">Area</span><b id="area">0.0% / 80.0%</b></div>
+  <div class="tile"><span data-i18n="score">Score</span><b id="score">0</b></div>
+  <div class="tile"><span data-i18n="bestShort">Best</span><b id="best">0</b></div>
+  <div class="tile"><span data-i18n="lives">Lives</span><b id="lives">♥♥♥</b></div>
+</div>
+<div class="land-row">
+  <b class="badge" id="cutMode">FAST x1</b>
+  <span class="fx">T<span class="fxbar"><i id="fxT"></i></span></span>
+  <span class="fx">S<span class="fxbar"><i id="fxS"></i></span></span>
+  <button class="gbtn sm" id="btnClear" data-i18n="safeClear" hidden>Clear (E)</button>
+</div>
+<main class="stage"><canvas id="field"></canvas></main>
+<div class="pad cross">
+  <button class="key" data-key="slow" data-i18n="slowBtn">Slow x2</button>
+  <button class="key" data-key="up" data-icon="up" data-i18n-label="up" aria-label="Up"></button>
+  <button class="key green" data-key="fast" data-i18n="fastBtn">Fast</button>
+  <button class="key" data-key="left" data-icon="left" data-i18n-label="left" aria-label="Left"></button>
+  <button class="key" data-key="down" data-icon="down" data-i18n-label="down" aria-label="Down"></button>
+  <button class="key" data-key="right" data-icon="right" data-i18n-label="right" aria-label="Right"></button>
+</div>
+
+<div class="overlay show" id="popMenu">
+  <div class="panel pop menu">
+    <h2 class="tab" data-i18n="land">Land Grab</h2>
+    <div class="cols">
+    <div class="tilebox"><p data-i18n="landGoal">Draw lines to claim 80% of the field.
+A slow cut scores double. Squeeze the boss into a tiny space to crush it.</p></div>
+    <div class="tilebox opts">
+      <label class="check"><input type="checkbox" id="optAuto"><span data-i18n="optAuto">Cut with arrow keys alone (fast)</span></label>
+      <label class="check"><input type="checkbox" id="optExtend"><span data-i18n="optExtend">Keep going after 80% to crush the boss</span></label>
+    </div>
+    <div class="tilebox art-row">
+      <canvas class="thumb" width="96" height="72"></canvas>
+      <label class="gbtn sm"><span data-i18n="upload">Upload my photos</span><input class="upload" type="file" accept="image/*" multiple hidden></label>
+      <button class="gbtn sm plain" data-restore data-i18n="restore">Default neon art</button>
+    </div>
+    <div class="tilebox">
+      <p class="keys-pc" data-i18n="landKeys">Arrows or WASD Move
+Space or Z + direction Fast cut
+Shift or X + direction Slow cut x2
+E Safe clear, P Pause, M Mute</p>
+      <p class="keys-touch" data-i18n="padHint">Use the pad below to play</p>
+    </div>
+    </div>
+    <div class="plate"><span data-i18n="best">Best score</span> <b id="menuBest">0</b></div>
+    <div class="pop-btns">
+      <button class="rbtn red" id="btnStart" data-icon="play" data-i18n-label="start" aria-label="Start"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popPause">
+  <div class="panel pop menu">
+    <h2 class="tab" data-i18n="paused">Paused</h2>
+    <div class="tilebox art-row">
+      <canvas class="thumb" width="96" height="72"></canvas>
+      <label class="gbtn sm"><span data-i18n="upload">Upload my photos</span><input class="upload" type="file" accept="image/*" multiple hidden></label>
+      <button class="gbtn sm plain" data-restore data-i18n="restore">Default neon art</button>
+    </div>
+    <div class="pop-btns">
+      <button class="rbtn" data-menu data-icon="list" data-i18n-label="toRoom" aria-label="Menu"></button>
+      <button class="rbtn red" id="btnResume" data-icon="play" data-i18n-label="resume" aria-label="Resume"></button>
+      <button class="rbtn" data-restart data-icon="restart" data-i18n-label="restart" aria-label="Restart"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popOver">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="gameOver">Game Over</h2>
+    <div class="plate"><span data-i18n="score">Score</span> <b id="overScore">0</b><br><span data-i18n="best">Best score</span> <b id="overBest">0</b></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-menu data-icon="list" data-i18n-label="toRoom" aria-label="Menu"></button>
+      <button class="rbtn red" data-restart data-icon="restart" data-i18n-label="restart" aria-label="Restart"></button>
+    </div>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

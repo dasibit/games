@@ -16,6 +16,8 @@
   const $ = id => document.getElementById(id);
   let board = newBoard(), piece = null, next = null;
   let score = 0, lines = 0, level = 1, state = 'ready', acc = 0, last = 0;
+  const DANGER_ROWS = 5;   // 위에서 5줄 안에 블록이 쌓이면 위험
+  let danger = false;
   // left/right: 다음 자동 반복 시각(0이면 안 누름)
   const held = { left: 0, right: 0, down: false };
 
@@ -92,6 +94,9 @@
       level = 1 + Math.floor(lines / 10);
     }
     held.down = false; // 다음 블록까지 빠르게 떨어지지 않게
+    const high = board.slice(0, DANGER_ROWS).some(row => row.some(v => v));
+    if (high && !danger) GR.buzz();
+    danger = high;
     spawn();
     updateHud();
   }
@@ -104,7 +109,7 @@
 
   function start() {
     board = newBoard();
-    score = 0; lines = 0; level = 1; acc = 0;
+    score = 0; lines = 0; level = 1; acc = 0; danger = false;
     held.left = held.right = 0; held.down = false;
     next = randPiece();
     state = 'playing';
@@ -121,6 +126,7 @@
 
   function gameOver() {
     state = 'over';
+    GR.buzz(true);
     const best = Math.max(score, GR.store.get('blocks.best', 0));
     GR.store.set('blocks.best', best);
     $('overScore').textContent = score;

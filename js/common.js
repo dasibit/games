@@ -34,6 +34,37 @@ const GR = (() => {
       snakeGoal: 'Eat 5 food to reach the next stage.\nRed snakes hunt you in the fog.\nThe star makes you invincible for 7 seconds.',
       snakeKeys: 'Arrows or WASD Move\nSpace Pause',
       stageUp: 'STAGE {0} - Map expanded!',
+      chase: 'Night Chase', chaseTitle: 'Night Chase - Game Room',
+      round: 'Round', fuel: 'Fuel', lowFuel: 'LOW FUEL', smoke: 'Smoke', sound: 'Sound',
+      chaseGoal: 'Collect all 10 flags in the dark.\nSmoke makes the red cars behind you spin.\nWatch your fuel and the radar.',
+      chaseKeys: 'Arrows or WASD Steer\nSpace Smoke\nP Pause, M Mute',
+      roundClear: 'ROUND {0} CLEAR', fuelBonus: 'Fuel bonus +{0}',
+      drum: 'Drummer Rhythm', drumTitle: 'Drummer Rhythm - Game Room',
+      song0: 'Festival March', song1: 'Opening Dash', song2: 'Speed Festival Rock',
+      easy: 'Easy', normal: 'Normal', hard: 'Hard',
+      noteSpeed: 'Note speed', sync: 'Audio sync', autoplay: 'Autoplay', practice: 'Free practice',
+      practiceOn: 'Free practice: hit the drum any way you like', songSelect: 'Song select',
+      drumKeys: 'F J Dum (center)   D K Tak (rim)\nEsc Pause',
+      don: 'Dum', ka: 'Tak', combo: '{0} combo', hits: '{0} hits!', bonus: '+{0} BONUS!', fever: 'FEVER TIME!',
+      drumClear: 'Stage Clear!', drumFail: 'Not cleared', maxCombo: 'Max combo', judges: 'Perfect / Good / Miss',
+      rollHits: 'Roll hits', balloons: 'Balloons popped', gauge: 'Groove gauge',
+      space: 'Star Raid', spaceTitle: 'Star Raid - Game Room',
+      arcade: 'Arcade', rush: 'Boss Rush', arcadeSub: 'Space, cave, then a boss', rushSub: 'Three bosses against the clock',
+      spaceGoal: 'Match the pod color to the boss weak point.\nRED pierces, BLUE bounces off walls, YELLOW crawls along them.',
+      spaceKeys: 'Arrows or WASD Move   Z or Space Fire (hold to charge)\nX or Shift Power-up   C Launch or recall pod\n1 2 3 or V Pod color   P Pause, M Mute',
+      fireBtn: 'Fire', powerBtn: 'Power', podBtn: 'Pod', colorBtn: 'Color', modeSelect: 'Mode select',
+      rushClear: 'BOSS RUSH CLEAR!', time: 'Time', noMiss: 'No-miss bonus', newRecord: 'New record!', bestTime: 'Best time',
+      land: 'Land Grab', landTitle: 'Land Grab - Game Room', area: 'Area',
+      landGoal: 'Draw lines to claim 80% of the field.\nA slow cut scores double. Squeeze the boss into a tiny space to crush it.',
+      landKeys: 'Arrows or WASD Move\nSpace or Z + direction Fast cut\nShift or X + direction Slow cut x2\nE Safe clear, P Pause, M Mute',
+      optAuto: 'Cut with arrow keys alone (fast)', optExtend: 'Keep going after 80% to crush the boss',
+      upload: 'Upload my photos', restore: 'Default neon art', safeClear: 'Clear (E)', fastBtn: 'Fast', slowBtn: 'Slow x2',
+      clearReady: 'CLEAR READY! [E] safe clear / reach 95% to crush the boss',
+      bubble: 'Bubble Trap', bubbleTitle: 'Bubble Trap - Game Room', powerUps: 'Power',
+      bubbleGoal: 'Trap enemies in bubbles and pop them. Pop several at once for big bonuses.\nBoss tip: pop a lightning bubble so its bolt flies across into the boss.',
+      bubbleKeys: 'Arrows or A/D Move, Up / W / X Jump\nSpace or Z Blow a bubble\nHold jump while landing on a bubble to bounce\nP Pause, M Mute',
+      bubbleTouch: 'Use the pad below to play\nHold Jump while landing on a bubble to bounce',
+      jumpBtn: 'Jump', bubbleBtn: 'Bubble', bubbleClear: 'ALL STAGE CLEAR!', loop2: 'Loop 2', finalScore: 'Final score',
     },
     ko: {
       room: '게임방', blocks: '블록 쌓기', bricks: '벽돌깨기',
@@ -59,6 +90,37 @@ const GR = (() => {
       snakeGoal: '먹이 5개를 먹으면 다음 단계로 갑니다.\n안개 속에서 붉은 뱀이 쫓아옵니다.\n별을 먹으면 7초 동안 무적입니다.',
       snakeKeys: '방향키 또는 WASD 이동\n스페이스 일시정지',
       stageUp: 'STAGE {0} - 맵 확장!',
+      chase: '야간 추격전', chaseTitle: '야간 추격전 - 게임방',
+      round: '라운드', fuel: '연료', lowFuel: '연료 부족', smoke: '연막', sound: '소리',
+      chaseGoal: '어둠 속에서 깃발 10개를 모두 모으세요.\n연막을 뿌리면 뒤쫓는 빨간 차가 빙글 돕니다.\n연료와 레이더를 잘 보세요.',
+      chaseKeys: '방향키 또는 WASD 조향\n스페이스 연막\nP 일시정지, M 음소거',
+      roundClear: '라운드 {0} 클리어', fuelBonus: '연료 보너스 +{0}',
+      drum: '드러머 리듬', drumTitle: '드러머 리듬 - 게임방',
+      song0: '축제 행진곡', song1: '오프닝 대시', song2: '질주 축제 록',
+      easy: '쉬움', normal: '보통', hard: '어려움',
+      noteSpeed: '노트 속도', sync: '싱크 보정', autoplay: '자동 연주', practice: '자유 연습',
+      practiceOn: '자유 연습: 마음대로 북을 쳐 보세요', songSelect: '곡 선택',
+      drumKeys: 'F J 쿵(가운데)   D K 딱(테두리)\nEsc 일시정지',
+      don: '쿵', ka: '딱', combo: '{0} 콤보', hits: '{0}연타!', bonus: '+{0} BONUS!', fever: 'FEVER TIME!',
+      drumClear: '스테이지 클리어!', drumFail: '클리어 실패', maxCombo: '최대 콤보', judges: 'Perfect / Good / Miss',
+      rollHits: '총 연타 수', balloons: '터뜨린 풍선', gauge: '흥 게이지',
+      space: '우주 슈팅', spaceTitle: '우주 슈팅 - 게임방',
+      arcade: '아케이드', rush: '보스 러시', arcadeSub: '우주, 동굴, 그리고 보스', rushSub: '보스 3종 연속 타임어택',
+      spaceGoal: '포드 색을 보스의 약점 색에 맞추세요.\n빨강은 꿰뚫고, 파랑은 벽에 튕기고, 노랑은 벽을 타고 갑니다.',
+      spaceKeys: '방향키 또는 WASD 이동   Z 또는 스페이스 사격(누르고 있으면 충전)\nX 또는 Shift 파워업   C 포드 발사·호출\n1 2 3 또는 V 포드 색   P 일시정지, M 음소거',
+      fireBtn: '사격', powerBtn: '파워', podBtn: '포드', colorBtn: '색', modeSelect: '모드 선택',
+      rushClear: '보스 러시 클리어!', time: '기록', noMiss: '노미스 보너스', newRecord: '신기록!', bestTime: '최단 기록',
+      land: '땅따먹기', landTitle: '땅따먹기 - 게임방', area: '점령률',
+      landGoal: '선을 그어 땅의 80%를 차지하세요.\n저속 컷은 점수가 2배. 보스를 좁은 곳에 가두면 폭파됩니다.',
+      landKeys: '방향키 또는 WASD 이동\n스페이스·Z + 방향 고속 컷\nShift·X + 방향 저속 2배 컷\nE 안전 클리어, P 일시정지, M 음소거',
+      optAuto: '방향키만으로 자동 출격(고속)', optExtend: '80% 뒤에도 계속해 보스 폭파에 도전',
+      upload: '내 사진 올리기', restore: '기본 네온 아트로', safeClear: '클리어 (E)', fastBtn: '고속', slowBtn: '저속 x2',
+      clearReady: 'CLEAR READY! [E]키로 안전 클리어 / 95% 도달 시 보스 폭파',
+      bubble: '방울 대작전', bubbleTitle: '방울 대작전 - 게임방', powerUps: '파워업',
+      bubbleGoal: '방울로 적을 가두고 터뜨리세요. 여러 개를 한꺼번에 터뜨리면 큰 보너스.\n보스 공략: 번개 방울을 터뜨려 번개가 보스를 지나가게 하세요.',
+      bubbleKeys: '방향키 또는 A/D 이동, 위·W·X 점프\n스페이스·Z 방울 쏘기\n점프를 누른 채 방울을 밟으면 튀어 오릅니다\nP 일시정지, M 음소거',
+      bubbleTouch: '아래 패드로 조작하세요\n점프를 누른 채 방울을 밟으면 튀어 오릅니다',
+      jumpBtn: '점프', bubbleBtn: '방울', bubbleClear: '올 스테이지 클리어!', loop2: '2회차 도전', finalScore: '최종 점수',
     },
   };
   const lang = store.get('lang', 'en') === 'ko' ? 'ko' : 'en';
@@ -123,6 +185,9 @@ const GR = (() => {
     return ctx;
   }
 
+  // 위급상황 진동: 짧게(기본) 또는 길게
+  function buzz(long) { if (navigator.vibrate) navigator.vibrate(long ? 400 : 80); }
+
   function show(id, on) { document.getElementById(id).classList.toggle('show', on); }
 
   // 둥근 사각형 경로
@@ -136,5 +201,5 @@ const GR = (() => {
     ctx.closePath();
   }
 
-  return { hold, fitCanvas, store, show, rr, t };
+  return { hold, fitCanvas, store, show, rr, t, buzz };
 })();

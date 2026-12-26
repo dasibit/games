@@ -153,6 +153,7 @@
 
   // 폭탄: 맞은 벽돌 주변 3x3을 강철까지 모두 부순다
   function explode(r, c) {
+    GR.buzz();
     for (let rr = r - 1; rr <= r + 1; rr++) {
       for (let cc = c - 1; cc <= c + 1; cc++) {
         if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS) destroy(rr, cc);
@@ -207,6 +208,7 @@
 
   function loseLife() {
     lives--;
+    GR.buzz(true);
     items = [];
     fx = { wide: 0, slow: 0, pierce: 0 };
     updateHud();

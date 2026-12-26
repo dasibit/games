@@ -96,6 +96,7 @@
   function die() {
     state = 'over';
     overDelay = 0.8;
+    GR.buzz(true);
     for (const s of snake) {
       for (let i = 0; i < 3; i++) {
         const a = Math.random() * Math.PI * 2, v = 40 + Math.random() * 120;
@@ -115,7 +116,7 @@
     const head = snake[0];
     for (const e of enemies) {
       const h = e.body[0], far = dist1(h, head);
-      if (!e.chase && far <= CHASE_ON) e.chase = true;
+      if (!e.chase && far <= CHASE_ON) { e.chase = true; GR.buzz(); }
       else if (e.chase && far > CHASE_OFF) e.chase = false;
 
       // 앞·왼쪽·오른쪽 중 벽, 자기 몸통, 다른 나쁜 뱀이 없는 칸만 후보 (자기 꼬리 끝은 비게 되므로 허용)
@@ -174,7 +175,9 @@
     if (state !== 'playing') return;
 
     if (invLeft > 0) {
+      const was = invLeft;
       invLeft = Math.max(0, invLeft - dt);
+      if (was > INV_WARN && invLeft <= INV_WARN) GR.buzz();
       if (!invLeft) starTimer = STAR_AGAIN;
     } else if (!star && (starTimer -= dt) <= 0) star = emptyCell();
     tickAcc += dt;
