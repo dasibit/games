@@ -72,6 +72,9 @@ const GR = (() => {
       sudokuGoal: 'Fill every row, column and box\nwith 1 to {0}, once each.',
       sudokuKeys: 'Click a cell, then pick a number\nArrows Move, number keys Enter\nBackspace Erase, Space Pause',
       sudokuTouch: 'Tap a cell, then tap a number',
+      run: 'Endless Dash', runTitle: 'Endless Dash - Game Room', stars: 'Stars',
+      runGoal: 'Jump over rocks, crates and holes.\nDo not jump into the birds.\nEach star is worth 10 points.',
+      runKeys: 'Space, ↑ or click Jump\nP Pause', runTouch: 'Tap the screen or the button to jump',
     },
     ko: {
       room: '게임방', blocks: '블록 쌓기', bricks: '벽돌깨기',
@@ -135,6 +138,9 @@ const GR = (() => {
       sudokuGoal: '가로줄, 세로줄, 굵은 선 상자마다\n1부터 {0}까지를 한 번씩 채우세요.',
       sudokuKeys: '칸을 누른 뒤 숫자를 고르세요\n방향키 이동, 숫자키 입력\n백스페이스 지우기, 스페이스 일시정지',
       sudokuTouch: '칸을 누른 뒤 아래 숫자를 누르세요',
+      run: '끝없는 달리기', runTitle: '끝없는 달리기 - 게임방', stars: '별',
+      runGoal: '바위, 상자, 구멍은 뛰어넘으세요.\n새는 뛰지 말고 밑으로 지나가세요.\n별 하나는 10점입니다.',
+      runKeys: '스페이스·↑ 또는 마우스 클릭으로 점프\nP 일시정지', runTouch: '화면이나 버튼을 눌러 점프하세요',
     },
   };
   const lang = store.get('lang', 'en') === 'ko' ? 'ko' : 'en';

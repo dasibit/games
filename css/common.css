@@ -293,3 +293,8 @@ label.gbtn { cursor: pointer; }
   box-shadow: 0 4px 0 #5060b5;
 }
 .numpad button:active { transform: translateY(3px); box-shadow: 0 1px 0 #5060b5; }
+
+/* 끝없는 달리기: 판 주변 어디를 눌러도 점프 */
+.game.run { max-width: 720px; }
+.run .stage { touch-action: none; }
+.run .stage canvas { background: #141a3a; border-color: #4f6bff; }
