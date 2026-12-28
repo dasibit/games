@@ -303,17 +303,17 @@ label.gbtn { cursor: pointer; }
 .game.skip { max-width: 960px; }
 .skip .stage { touch-action: none; }
 .skip .stage canvas { background: #4aa8e0; }
-.guide h3 { font-weight: 400; font-size: 15px; line-height: 1.2; }
-.guide.help h3 { color: #2e9f5a; }
-.guide.harm h3 { color: #d8505c; }
-.guide > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; }
-.guide figure { width: 60px; font-size: 13px; line-height: 1.15; }
-.guide canvas { display: block; width: 44px; height: 40px; margin: 0 auto; }
-.record { display: grid; line-height: 1.3; }
-.record span { font-size: 16px; }
-.record b { font-size: 44px; line-height: 1.1; }
-.record #overNew { color: #e0364a; font-size: 20px; }
-.record #overNew[hidden] { display: none; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 10px 16px; }
-.stats p { display: flex; justify-content: space-between; font-size: 16px; }
-.stats b { font-weight: 400; color: #2f6390; }
+.skip .guide h3 { font-weight: 400; font-size: 15px; line-height: 1.2; }
+.skip .guide.help h3 { color: #2e9f5a; }
+.skip .guide.harm h3 { color: #d8505c; }
+.skip .guide > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; }
+.skip .guide figure { width: 60px; font-size: 13px; line-height: 1.15; }
+.skip .guide canvas { display: block; width: 44px; height: 40px; margin: 0 auto; }
+.skip .record { display: grid; line-height: 1.3; }
+.skip .record span { font-size: 16px; }
+.skip .record b { font-size: 44px; line-height: 1.1; }
+.skip .record #overNew { color: #e0364a; font-size: 20px; }
+.skip .record #overNew[hidden] { display: none; }
+.skip .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 10px 16px; }
+.skip .stats p { display: flex; justify-content: space-between; font-size: 16px; }
+.skip .stats b { font-weight: 400; color: #2f6390; }
