@@ -317,3 +317,7 @@ label.gbtn { cursor: pointer; }
 .skip .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 10px 16px; }
 .skip .stats p { display: flex; justify-content: space-between; font-size: 16px; }
 .skip .stats b { font-weight: 400; color: #2f6390; }
+
+/* 탑 쌓기: 판 주변 어디를 눌러도 멈추기 */
+.tower .stage { touch-action: none; }
+.tower .stage canvas { background: #5fb8f0; }

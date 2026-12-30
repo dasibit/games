@@ -1,6 +1,6 @@
 # 게임방 (Game Room)
 
-브라우저 미니게임 12개를 모은 정적 사이트. 휴대폰과 PC에서 모두 할 수 있다.
+브라우저 미니게임 13개를 모은 정적 사이트. 휴대폰과 PC에서 모두 할 수 있다.
 
 - 공개 주소: https://dasibit.github.io/games/
 - 저장소: https://github.com/dasibit/games (`main`의 루트를 GitHub Pages가 그대로 배포)
@@ -62,7 +62,7 @@ HTML 속성: `data-i18n`(글자), `data-i18n-label`(aria-label), `data-icon`(아
 - 주석은 한국어로 짧게, 이유나 단위를 적는다. 조절할 값은 `game.js` 맨 위 상수로 모은다.
 - 요청한 것만 단순하게 만들고, 관련 없는 코드는 고치지 않는다.
 - 게임 로직을 고정 간격이나 상한이 있는 시간 간격으로 계산해 화면 주사율이 달라도 같게 움직이게 한다.
-- 새 실시간 게임은 다른 탭으로 가면(`visibilitychange`) 일시정지 창을 띄운다. 지금 되는 게임은 blocks, bricks, chase, drum, run, skip, snake이고, bubble, land, merge, space, sudoku에는 없다.
+- 새 실시간 게임은 다른 탭으로 가면(`visibilitychange`) 일시정지 창을 띄운다. 지금 되는 게임은 blocks, bricks, chase, drum, run, skip, snake, tower이고, bubble, land, merge, space, sudoku에는 없다.
 - 드래그나 밀기를 쓰는 영역은 `touch-action: none`으로 브라우저 스크롤을 막는다.
 - **`common.css`에 게임 전용 스타일을 넣을 때는 반드시 게임 클래스로 한정한다**(예: `.skip .stats`).
   한정하지 않은 `.stats`가 야간 추격전의 정보판을 망가뜨린 적이 있다.
@@ -86,6 +86,7 @@ HTML 속성: `data-i18n`(글자), `data-i18n-label`(aria-label), `data-icon`(아
 | `sudoku` | 스도쿠 | 4×4·6×6·9×9 선택, 크기마다 50단계 | `sudoku.size` `sudoku.unlocked.4/6/9` |
 | `run` | 끝없는 달리기 | 점프 하나로 바위·상자·구멍을 넘고 새는 밑으로 지나감 | `run.best` |
 | `skip` | 물수제비 | 단계 없는 거리 기록 게임. 아래 참고 | `skip.best` |
+| `tower` | 탑 쌓기 | 버튼 하나로 움직이는 층을 멈춰 쌓음. 어긋난 만큼 잘리고 4px 이내는 딱 맞음 | `tower.best` |
 
 ### 물수제비
 

@@ -86,6 +86,9 @@ const GR = (() => {
       'sm.dolphin': 'Dolphin leap!', 'sm.whale': 'Whale spout!', 'sm.tail': 'Tailwind! Speed up', 'sm.gull': 'Hit a seagull!', 'sm.shark': 'Shark bite! Slowed down',
       'sm.storm': 'Storm! Headwind and big waves', 'sm.fog': 'Fog! The ring is hidden', 'sm.saved': 'Rescued by the life ring!', 'sm.combo': '{0} perfects in a row! Speed up', 'sm.isle': 'Reached {0}!',
       'fail.late': 'No tap on the water', 'fail.slow': 'The stone lost its speed',
+      tower: 'Sky Tower', towerTitle: 'Sky Tower - Game Room', floors: 'Floors', towerPerfect: 'Perfect', dropBtn: 'Drop',
+      towerGoal: 'Stop each moving floor on top of the tower.\nWhatever hangs over is cut off.\nMiss completely and the game ends.',
+      towerKeys: 'Space, ↓ or click Drop\nP Pause', towerTouch: 'Tap the screen or the button to drop',
     },
     ko: {
       room: '게임방', blocks: '블록 쌓기', bricks: '벽돌깨기',
@@ -163,6 +166,9 @@ const GR = (() => {
       'sm.dolphin': '돌고래 점프!', 'sm.whale': '고래 물기둥!', 'sm.tail': '순풍! 속도가 올라요', 'sm.gull': '갈매기와 쿵!', 'sm.shark': '상어가 물었어요! 느려져요',
       'sm.storm': '폭풍! 맞바람과 큰 파도', 'sm.fog': '안개! 고리가 안 보여요', 'sm.saved': '구명 튜브로 살았어요!', 'sm.combo': '완벽 {0}번 연속! 속도 상승', 'sm.isle': '{0} 도착!',
       'fail.late': '물에 닿을 때 누르지 못했어요', 'fail.slow': '돌의 힘이 빠졌어요',
+      tower: '탑 쌓기', towerTitle: '탑 쌓기 - 게임방', floors: '층', towerPerfect: '딱 맞음', dropBtn: '멈추기',
+      towerGoal: '움직이는 층을 탑 위에서 멈추세요.\n삐져나온 만큼 잘려 나갑니다.\n완전히 빗나가면 끝납니다.',
+      towerKeys: '스페이스·↓ 또는 마우스 클릭으로 멈추기\nP 일시정지', towerTouch: '화면이나 버튼을 눌러 멈추세요',
     },
   };
   const lang = store.get('lang', 'en') === 'ko' ? 'ko' : 'en';
