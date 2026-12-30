@@ -1,6 +1,6 @@
 # 게임방 (Game Room)
 
-브라우저 미니게임 13개를 모은 정적 사이트. 휴대폰과 PC에서 모두 할 수 있다.
+브라우저 미니게임 16개를 모은 정적 사이트. 휴대폰과 PC에서 모두 할 수 있다.
 
 - 공개 주소: https://dasibit.github.io/games/
 - 저장소: https://github.com/dasibit/games (`main`의 루트를 GitHub Pages가 그대로 배포)
@@ -11,7 +11,8 @@
 ## 기술과 실행
 
 HTML·CSS·JavaScript만 쓴다. 빌드, 패키지, 프레임워크가 없고 외부 자원은 Google Fonts의 Jua 글꼴뿐이다.
-그림은 모두 canvas나 SVG 코드로 그리고, 소리는 Web Audio로 만든다. 이미지·음원 파일은 없다.
+그림은 모두 canvas나 SVG 코드로 그리고, 소리는 Web Audio로 만든다. 이미지·음원 파일은 없다
+(내 사진 퍼즐의 기본 이미지 4장만 예외로 `jigsaw/index.html` 안에 들어 있다).
 
 ```bash
 python3 -m http.server 8000
@@ -28,6 +29,7 @@ js/common.js        공용 도구 GR + 영어·한국어 문구 전부
 <게임>/index.html   화면 뼈대(상단 막대, 정보칸, 캔버스, 패드, 팝업)
 <게임>/game.js      게임 전체 (즉시 실행 함수 하나)
 bricks/levels.js    벽돌깨기 100단계 생성
+jigsaw/index.html   내 사진 퍼즐 전체 (파일 하나, 공용 파일을 쓰지 않음)
 tests/runner.py     시험 실행, tests/*.mjs는 게임별 시험
 ```
 
@@ -62,7 +64,7 @@ HTML 속성: `data-i18n`(글자), `data-i18n-label`(aria-label), `data-icon`(아
 - 주석은 한국어로 짧게, 이유나 단위를 적는다. 조절할 값은 `game.js` 맨 위 상수로 모은다.
 - 요청한 것만 단순하게 만들고, 관련 없는 코드는 고치지 않는다.
 - 게임 로직을 고정 간격이나 상한이 있는 시간 간격으로 계산해 화면 주사율이 달라도 같게 움직이게 한다.
-- 새 실시간 게임은 다른 탭으로 가면(`visibilitychange`) 일시정지 창을 띄운다. 지금 되는 게임은 blocks, bricks, chase, drum, run, skip, snake, tower이고, bubble, land, merge, space, sudoku에는 없다.
+- 새 실시간 게임은 다른 탭으로 가면(`visibilitychange`) 일시정지 창을 띄운다. 지금 되는 게임은 blocks, bricks, castle, chase, drum, run, skip, snake, tower이고, bubble, jigsaw, land, merge, paint, space, sudoku에는 없다.
 - 드래그나 밀기를 쓰는 영역은 `touch-action: none`으로 브라우저 스크롤을 막는다.
 - **`common.css`에 게임 전용 스타일을 넣을 때는 반드시 게임 클래스로 한정한다**(예: `.skip .stats`).
   한정하지 않은 `.stats`가 야간 추격전의 정보판을 망가뜨린 적이 있다.
@@ -87,6 +89,9 @@ HTML 속성: `data-i18n`(글자), `data-i18n-label`(aria-label), `data-icon`(아
 | `run` | 끝없는 달리기 | 점프 하나로 바위·상자·구멍을 넘고 새는 밑으로 지나감 | `run.best` |
 | `skip` | 물수제비 | 단계 없는 거리 기록 게임. 아래 참고 | `skip.best` |
 | `tower` | 탑 쌓기 | 버튼 하나로 움직이는 층을 멈춰 쌓음. 어긋난 만큼 잘리고 4px 이내는 딱 맞음 | `tower.best` |
+| `paint` | 물감 나누기 | 50단계. 같은 색끼리 부어 모으는 병 퍼즐, 3색에서 12색까지, 되돌리기 무제한 | `paint.unlocked` |
+| `castle` | 성 지키기 | 10단계. 길가에 탑 4종을 지어 웨이브 10개를 막음. 아래 참고 | `castle.unlocked` |
+| `jigsaw` | 내 사진 퍼즐 | 올린 사진을 12~150조각 직소로. 다른 저장소에서 가져옴. 아래 참고 | `photo-jigsaw:*`와 IndexedDB `photo-jigsaw` |
 
 ### 물수제비
 
@@ -98,6 +103,30 @@ HTML 속성: `data-i18n`(글자), `data-i18n-label`(aria-label), `data-icon`(아
 - 첫 섬은 300m, 그 뒤로 400m마다 나와 속도를 살려 준다. 700m마다 낮·노을·밤·새벽으로 바뀐다.
 - 자동 조작으로 잰 중간 기록은 초보 약 240m, 보통 약 600m, 숙련 약 1,700m, 고수 약 3,300m.
   난이도 상수를 바꾸면 이 정도 차이가 유지되는지 다시 잰다.
+
+### 물감 나누기
+
+문제는 `SEED`와 단계 번호로 늘 똑같이 만들어진다. 50단계 모두 풀이가 있는 `SEED`를 골라 둔 것이라,
+`SEED`나 색 수(`colorsAt`)를 바꾸면 `tests/paint.mjs`로 풀이가 있는지 다시 확인한다.
+
+### 성 지키기
+
+- 탑마다 역할이 있다. 활은 하늘의 적에게 2배, 대포는 여럿을 한꺼번에(하늘은 못 맞힘), 얼음은 느리게, 번개는 갑옷 무시.
+- 단계 난이도는 `STAGES`의 `hp`(적 체력 배수)로 맞춘다. 길이 길수록 쉬워서 배수가 단계 순서대로 커지지는 않는다.
+- 자동 조작으로 100판씩 잰 이기는 비율(1→10단계): 서투른 사람 96 92 82 54 27 14 7 36 2 11%,
+  보통 사람 100 100 100 90 99 77 74 53 58 40%. 잘하는 사람은 모두 이긴다. 한 종류만 지으면 뒤쪽 단계를 못 막는다.
+  탑이나 적의 수치를 바꾸면 `tests/castle.mjs`의 자동 조작으로 이 정도 차이가 유지되는지 다시 잰다.
+
+### 내 사진 퍼즐
+
+https://github.com/dasibit/photo-jigsaw 의 `index.html`(커밋 `c9f90f4`)을 복사해 왔다. 두 곳이 따로 있으므로 한쪽을 고치면 다른 쪽에도 옮길지 정한다.
+
+- 가져오면서 바꾼 것: 로비 버튼을 넣음, 언어 버튼을 없애고 로비 설정(`gr.lang`)을 따름, 탭 제목, 조각이 붙을 때의 진동을 뺌.
+  화면은 원래 모습 그대로이고 문구도 그 파일의 `TEXT`에 있다.
+- 저장 이름은 원래 것을 그대로 쓴다. 공개 주소의 도메인이 같아 `photo-jigsaw` 사이트에서 올린 사진과 저장한 게임이 이어진다.
+- 올린 사진이 밖으로 나가지 않도록 CSP가 모든 연결을 막는다. 그래서 공용 파일과 웹 글꼴을 불러오지 않는다.
+- 기본 이미지: 붉은 협곡(Ashim D'Silva), 눈 덮인 돌로미티(Benjamin Voros)는 CC0, 오렌지 나무가 있는 저택(베르트 모리조)은 퍼블릭 도메인.
+  **클레이 셀카는 저장소 주인이 제공한 것으로 자유 이용 허락이 없다.** 자세한 출처는 원래 저장소의 README에 있다.
 
 ## 새 게임 추가 순서
 

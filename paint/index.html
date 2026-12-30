@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title data-i18n="paintTitle">Tidy Paints - Game Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body class="game paint">
+<header class="bar">
+  <a class="rbtn sm" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+  <h1 class="tab" data-i18n="paint">Tidy Paints</h1>
+  <button class="rbtn sm red" id="btnPause" data-icon="pause" data-i18n-label="pause" aria-label="Pause"></button>
+</header>
+<div class="hud">
+  <div class="tile"><span data-i18n="stage">Stage</span><b id="stage">1</b></div>
+  <div class="tile"><span data-i18n="moves">Moves</span><b id="moves">0</b></div>
+  <div class="tile"><span data-i18n="sorted">Sorted</span><b id="sorted">0/3</b></div>
+</div>
+<main class="stage"><canvas id="field"></canvas></main>
+<div class="tools">
+  <button class="key" id="btnUndo" data-i18n="undo">Undo</button>
+  <button class="key" data-retry data-i18n="retry">Retry stage</button>
+</div>
+
+<div class="overlay show" id="popSelect">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="selectStage">Select Stage</h2>
+    <div class="tilebox"><p data-i18n="paintGoal">Pour paint until every bottle
+holds a single color.
+Pour onto the same color or into an empty bottle.</p></div>
+    <div class="tilebox levels" id="levels"></div>
+    <div class="pop-btns">
+      <a class="rbtn" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popPause">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="paused">Paused</h2>
+    <div class="tilebox">
+      <p class="keys-pc" data-i18n="paintKeys">Click a bottle, then click where to pour
+Arrows Move, Space Pick or pour
+Z Undo, R Retry, P Pause</p>
+      <p class="keys-touch" data-i18n="paintTouch">Tap a bottle, then tap where to pour</p>
+    </div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" id="btnResume" data-icon="play" data-i18n-label="resume" aria-label="Resume"></button>
+      <button class="rbtn" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popClear">
+  <div class="panel pop">
+    <h2 class="tab" id="clearTitle"></h2>
+    <div class="plate"><span data-i18n="moves">Moves</span> <b id="clearMoves">0</b></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" id="btnNext" data-icon="play" data-i18n-label="nextStage" aria-label="Next stage"></button>
+      <button class="rbtn" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

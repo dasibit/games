@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 JOBS = 3                                    # 너무 많이 겹치면 실시간 시험이 흔들린다
 RUN = time.strftime("%H%M%S")
 SHOT = tempfile.mkdtemp(prefix="game-room-")
-GAMES = len(list(ROOT.glob("*/game.js")))
+GAMES = len(list(ROOT.glob("*/index.html")))
 
 
 class Quiet(SimpleHTTPRequestHandler):

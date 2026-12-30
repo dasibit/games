@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title data-i18n="castleTitle">Hold the Castle - Game Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body class="game castle">
+<header class="bar">
+  <a class="rbtn sm" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+  <h1 class="tab" data-i18n="castle">Hold the Castle</h1>
+  <button class="rbtn sm red" id="btnPause" data-icon="pause" data-i18n-label="pause" aria-label="Pause"></button>
+</header>
+<div class="hud dense">
+  <div class="tile"><span data-i18n="stage">Stage</span><b id="stage">1</b></div>
+  <div class="tile"><span data-i18n="wave">Wave</span><b id="wave">0/10</b></div>
+  <div class="tile"><span data-i18n="gold">Gold</span><b id="gold">0</b></div>
+  <div class="tile"><span data-i18n="lives">Lives</span><b id="lives">10</b></div>
+</div>
+<main class="stage"><canvas id="field"></canvas></main>
+<div class="cmd">
+  <p id="tip"></p>
+  <canvas id="next" aria-hidden="true"></canvas>
+  <button class="gbtn sm plain" id="btnSpeed" data-i18n-label="speed" aria-label="Speed">x1</button>
+  <button class="gbtn sm" id="btnWave"></button>
+</div>
+<div class="shop" id="shop"></div>
+<div class="shop two" id="care" hidden>
+  <button class="key green" id="btnUp"><span data-i18n="upgrade">Upgrade</span><small id="upCost"></small></button>
+  <button class="key" id="btnSell"><span data-i18n="sell">Sell</span><small id="sellGold"></small></button>
+</div>
+
+<div class="overlay show" id="popSelect">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="selectStage">Select Stage</h2>
+    <div class="tilebox"><p data-i18n="castleGoal">Build towers beside the road
+and stop everyone who marches on the castle.</p></div>
+    <div class="tilebox guide" id="guide"></div>
+    <div class="tilebox levels" id="levels"></div>
+    <div class="pop-btns">
+      <a class="rbtn" href="../index.html" data-icon="list" data-i18n-label="toRoom" aria-label="Back to game room"></a>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popPause">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="paused">Paused</h2>
+    <div class="tilebox">
+      <p class="keys-pc" data-i18n="castleKeys">Click a grass cell, then a tower
+Arrows Move, 1-4 Build
+U Upgrade, X Sell, F Speed
+Space Next wave, P Pause</p>
+      <p class="keys-touch" data-i18n="castleTouch">Tap a grass cell, then choose a tower.
+Tap a tower to upgrade or sell it.</p>
+    </div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" id="btnResume" data-icon="play" data-i18n-label="resume" aria-label="Resume"></button>
+      <button class="rbtn" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popClear">
+  <div class="panel pop">
+    <h2 class="tab" id="clearTitle"></h2>
+    <div class="plate"><span data-i18n="livesLeft">Lives left</span> <b id="clearLives">10</b></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" id="btnNext" data-icon="play" data-i18n-label="nextStage" aria-label="Next stage"></button>
+      <button class="rbtn" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="popOver">
+  <div class="panel pop">
+    <h2 class="tab" data-i18n="castleFell">The castle has fallen</h2>
+    <div class="plate"><span data-i18n="wave">Wave</span> <b id="overWave">1</b></div>
+    <div class="pop-btns">
+      <button class="rbtn" data-select data-icon="list" data-i18n-label="selectStage" aria-label="Select Stage"></button>
+      <button class="rbtn red" data-retry data-icon="restart" data-i18n-label="retry" aria-label="Retry stage"></button>
+    </div>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

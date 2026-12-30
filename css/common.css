@@ -321,3 +321,26 @@ label.gbtn { cursor: pointer; }
 /* 탑 쌓기: 판 주변 어디를 눌러도 멈추기 */
 .tower .stage { touch-action: none; }
 .tower .stage canvas { background: #5fb8f0; }
+
+/* 물감 나누기: PC에서도 보이는 되돌리기·다시 하기 버튼 */
+.paint .stage canvas { background: #2b3765; }
+.paint .tools { display: flex; gap: 10px; padding: 4px 14px calc(12px + env(safe-area-inset-bottom)); }
+.paint .tools .key { height: 56px; font-size: 19px; }
+
+/* 성 지키기: 판 아래에 다음 웨이브 줄과 탑 고르기 */
+.castle .stage canvas { background: #93d36c; }
+.castle .cmd { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; }
+.castle .cmd p { flex: 1; white-space: pre-line; word-break: keep-all; font-size: 15px; line-height: 1.25; color: #dbe3ff; }
+.castle .cmd canvas { width: 180px; height: 34px; margin-right: auto; }
+.castle .cmd .gbtn { flex: none; padding: 5px 14px; font-size: 17px; border-width: 3px; }
+.castle .shop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px 12px calc(14px + env(safe-area-inset-bottom)); }
+.castle .shop.two { grid-template-columns: 2fr 1fr; }
+.castle .shop .key { height: 84px; align-content: center; font-size: 15px; line-height: 1.15; border-width: 3px; }
+.castle .shop.two .key { font-size: 20px; }
+.castle .shop small { font-size: 16px; color: #ffe88f; }
+.castle .shop canvas { width: 36px; height: 36px; }
+.castle .off { opacity: .45; }
+.castle .guide { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
+.castle .guide figure { display: grid; grid-template-columns: 36px 1fr; column-gap: 6px; text-align: left; word-break: keep-all; font-size: 13px; line-height: 1.2; }
+.castle .guide canvas { grid-row: span 2; width: 36px; height: 36px; }
+.castle .guide b { align-self: end; font-weight: 400; font-size: 16px; color: #2f6390; }
